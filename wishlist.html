@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Wishlist | BWS Sports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <div class="announce-inner">
+    <span>🏆 Free delivery on orders over £50</span>
+    <span class="sep">|</span>
+    <span>⚡ New season 2026 arrivals just dropped</span>
+    <span class="sep">|</span>
+    <span>🎁 Use code <strong>BWS10</strong> for 10% off your first order</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png" alt="BWS Sports" class="logo-img" onerror="this.style.display='none'"/>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <div class="nav-dropdown">
+          <a href="shop.html" class="nav-link">Shop <i class="ti ti-chevron-down"></i></a>
+          <div class="dropdown-panel">
+            <div class="dropdown-grid">
+              <a href="shop.html?cat=cricket" class="drop-item"><span class="drop-icon">🏏</span><span>Cricket</span></a>
+              <a href="shop.html?cat=football" class="drop-item"><span class="drop-icon">⚽</span><span>Football</span></a>
+              <a href="shop.html?cat=basketball" class="drop-item"><span class="drop-icon">🏀</span><span>Basketball</span></a>
+              <a href="shop.html?cat=tennis" class="drop-item"><span class="drop-icon">🎾</span><span>Tennis</span></a>
+              <a href="shop.html?cat=running" class="drop-item"><span class="drop-icon">👟</span><span>Running</span></a>
+              <a href="shop.html?cat=gym" class="drop-item"><span class="drop-icon">🏋️</span><span>Gym & Fitness</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="shop.html" class="nav-link">New Arrivals</a>
+        <a href="shop.html?sale=true" class="nav-link sale-link">Sale <span class="hot-badge">HOT</span></a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" id="searchToggle" aria-label="Search"><i class="ti ti-search"></i></button>
+      <a href="account.html" class="nav-icon-btn" aria-label="Account"><i class="ti ti-user"></i></a>
+      <a href="wishlist.html" class="nav-icon-btn wishlist-nav-btn active" aria-label="Wishlist"><i class="ti ti-heart-filled"></i><span class="nav-badge" id="wishBadge">0</span></a>
+      <button class="nav-icon-btn cart-nav-btn" id="cartToggle" aria-label="Cart"><i class="ti ti-shopping-bag"></i><span class="nav-badge cart-count" id="cartBadge">0</span></button>
+      <button class="nav-hamburger" id="hamburger"><i class="ti ti-menu-2"></i></button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <i class="ti ti-search search-icon"></i>
+      <input type="text" placeholder="Search for cricket bats, football boots, running shoes…" id="searchInput" autocomplete="off"/>
+      <button class="search-close" id="searchClose"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="search-suggestions" id="searchSuggestions"></div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<section class="breadcrumb" style="background:var(--navy);padding:18px 0;">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <span>Wishlist</span>
+  </div>
+</section>
+
+<!-- WISHLIST -->
+<section class="pdp-section">
+  <div class="section-container" style="max-width:1320px;margin:0 auto;padding:0 24px;">
+    <div class="section-header" style="text-align:left;margin-bottom:32px;">
+      <div class="section-eyebrow">Saved For Later</div>
+      <h2 class="section-title">Your Wishlist <span id="wishCountLabel" style="color:var(--gray-400);font-family:var(--font-body);font-weight:600;font-size:1.2rem;"></span></h2>
+    </div>
+
+    <div class="products-grid" id="wishlistGrid"></div>
+
+    <div id="wishlistEmpty" style="display:none;text-align:center;padding:80px 20px;">
+      <div style="font-size:3.5rem;margin-bottom:14px;opacity:.4;">🤍</div>
+      <h4 style="color:var(--gray-800);margin-bottom:8px;">Your wishlist is empty</h4>
+      <p style="color:var(--gray-400);margin-bottom:24px;">Tap the heart icon on any product to save it here for later.</p>
+      <a href="shop.html" class="btn-primary-orange">Browse the Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="newsletter-text">
+      <h2>Join the BWS Community</h2>
+      <p>Get early access to new arrivals, exclusive deals, and expert training tips — straight to your inbox.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" required/>
+      <button type="submit">Subscribe <i class="ti ti-send"></i></button>
+    </form>
+    <p class="newsletter-note">Join 20,000+ athletes. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="logo.png" alt="BWS Sports" onerror="this.style.display='none'"/>
+        <span>BWS <em>Sports</em></span>
+      </div>
+      <p>Premium sports equipment for UK athletes. Professional gear, fair prices, expert service.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+        <a href="#" aria-label="Twitter"><i class="ti ti-brand-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html?cat=cricket">Cricket</a>
+      <a href="shop.html?cat=football">Football</a>
+      <a href="shop.html?cat=basketball">Basketball</a>
+      <a href="shop.html?cat=tennis">Tennis</a>
+      <a href="shop.html?cat=running">Running</a>
+      <a href="shop.html?cat=gym">Gym & Fitness</a>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <a href="#">Delivery Info</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">Size Guides</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>My Account</h4>
+      <a href="account.html">Sign In</a>
+      <a href="account.html#register">Create Account</a>
+      <a href="#">My Orders</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="#">Loyalty Points</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 BWS Sports Ltd. All rights reserved. Registered in England & Wales.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3><i class="ti ti-shopping-bag"></i> Your Cart <span id="drawerCount">(0 items)</span></h3>
+    <button class="drawer-close" id="cartClose"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <h4>Your cart is empty</h4>
+      <p>Add some products to get started</p>
+      <a href="shop.html" class="btn-primary-orange" onclick="closeCart()">Start Shopping</a>
+    </div>
+  </div>
+  <div class="drawer-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">£0.00</span></div>
+      <div class="cart-row"><span>Delivery</span><span id="cartDelivery">Free</span></div>
+      <div class="cart-row cart-total-row"><strong>Total</strong><strong id="cartTotal">£0.00</strong></div>
+    </div>
+    <button class="btn-checkout" onclick="checkout()"><i class="ti ti-credit-card"></i> Checkout Securely</button>
+    <a href="shop.html" class="btn-continue" onclick="closeCart()">Continue Shopping</a>
+  </div>
+</aside>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="order-modal">
+    <div class="order-success-anim"><div class="success-circle"><i class="ti ti-check"></i></div></div>
+    <h2>Order Confirmed! 🎉</h2>
+    <p>Thank you for shopping with BWS Sports. Your order is on its way!</p>
+    <div class="order-details" id="orderDetails"></div>
+    <button class="btn-primary-orange" onclick="closeModal()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="ti ti-arrow-up"></i></button>
+
+<script src="app.js"></script>
+<script src="cart.js"></script>
+<script src="header.js"></script>
+<script src="wishlist.js"></script>
+
+</body>
+</html>
